@@ -1,17 +1,19 @@
-# lox
+# golox
 
-A Go implementation of the Lox programming language from
+> Go-language implementation of the book <https://craftinginterpreters.com/>.
+
+A Go port of the Lox programming language from
 [*Crafting Interpreters*](https://craftinginterpreters.com/) by Robert Nystrom.
 
 The book implements Lox twice — first as a tree-walking interpreter in Java
-(`jlox`), then as a bytecode VM in C (`clox`). This repo translates that work
-into idiomatic Go.
+(`jlox`), then as a bytecode VM in C (`clox`). `golox` is the natural Go
+counterpart to that pair.
 
 ## Project layout
 
 ```
 .
-├── cmd/lox/        # CLI entry point: REPL + script runner
+├── cmd/golox/      # CLI entry point: REPL + script runner
 ├── lox/            # Public library package (scanner, parser, interpreter, ...)
 ├── go.mod
 ├── Makefile
@@ -21,7 +23,7 @@ into idiomatic Go.
 ## Quick start
 
 ```sh
-# Build the binary into ./bin/lox
+# Build the binary into ./bin/golox
 make build
 
 # Start the REPL
@@ -36,10 +38,14 @@ make test
 
 ## Module
 
-`github.com/huiyu/lox`
+`github.com/huiyu/golox`
 
 The `lox` package is importable so the language pipeline can be reused
-outside the CLI (tests, embedded use, alternate frontends).
+outside the CLI (tests, embedded use, alternate frontends):
+
+```go
+import "github.com/huiyu/golox/lox"
+```
 
 ## Exit codes
 

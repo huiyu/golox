@@ -1,23 +1,23 @@
-// Command lox is the entry point for the Lox interpreter.
+// Command golox is the entry point for the Lox interpreter.
 //
 // Usage:
 //
-//	lox            // start the REPL
-//	lox <script>   // execute a Lox source file
+//	golox            // start the REPL
+//	golox <script>   // execute a Lox source file
 package main
 
 import (
 	"fmt"
 	"os"
 
-	"github.com/huiyu/lox/lox"
+	"github.com/huiyu/golox/lox"
 )
 
 func main() {
 	args := os.Args[1:]
 	switch {
 	case len(args) > 1:
-		fmt.Fprintln(os.Stderr, "Usage: lox [script]")
+		fmt.Fprintln(os.Stderr, "Usage: golox [script]")
 		os.Exit(64)
 	case len(args) == 1:
 		if err := lox.RunFile(args[0]); err != nil {

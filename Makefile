@@ -1,4 +1,4 @@
-BINARY := lox
+BINARY := golox
 BIN_DIR := bin
 PKG := ./...
 
@@ -8,7 +8,7 @@ all: build
 
 build:
 	@mkdir -p $(BIN_DIR)
-	go build -o $(BIN_DIR)/$(BINARY) ./cmd/lox
+	go build -o $(BIN_DIR)/$(BINARY) ./cmd/golox
 
 run: build
 	./$(BIN_DIR)/$(BINARY) $(ARGS)
